@@ -1,42 +1,38 @@
 {
     "name": "misaf/vendra-subscription",
-    "description": "Tenant subscription lifecycle: plans, subscriptions, and tenant provisioning orchestration",
+    "description": "Generic plans and polymorphic subscriptions for Vendra applications",
+    "license": "MIT",
+    "type": "vendra-module",
     "keywords": [
         "laravel",
         "filamentphp",
+        "misaf",
+        "vendra",
         "subscription",
-        "tenant"
+        "billing",
+        "plans"
     ],
-    "license": "MIT",
     "authors": [
         {
             "name": "Ehsan Mahmoodi",
-            "email": "misaf.1990@gmail.com"
+            "email": "misaf.1990@gmail.com",
+            "role": "Developer"
         }
     ],
-    "type": "vendra-module",
+    "homepage": "https://github.com/misaf/vendra-subscription",
+    "support": {
+        "issues": "https://github.com/misaf/vendra-subscription/issues",
+        "source": "https://github.com/misaf/vendra-subscription"
+    },
     "require": {
-        "php": "^8.3",
-        "illuminate/console": "^13.0",
-        "illuminate/support": "^13.0",
-        "misaf/vendra-permission": "^1.0",
-        "misaf/vendra-support": "^1.0",
-        "misaf/vendra-tenant": "^1.0",
-        "misaf/vendra-user": "^1.0",
+        "php": "^8.4",
+        "cknow/laravel-money": "^8.5",
+        "misaf/vendra-support": "self.version",
+        "mpdf/mpdf": "^8.3",
         "spatie/laravel-package-tools": "^1.93.1"
     },
-    "require-dev": {
-        "fakerphp/faker": "^1.24.1",
-        "larastan/larastan": "^3.10.0",
-        "laravel/boost": "^2.4.12",
-        "laravel/pint": "^1.29.3",
-        "mockery/mockery": "^1.6.12",
-        "nunomaduro/collision": "^8.9.4",
-        "orchestra/testbench": "^11.1",
-        "pestphp/pest": "^4.7.5",
-        "pestphp/pest-plugin-laravel": "^4.1",
-        "phpstan/extension-installer": "^1.4.3"
-    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
     "autoload": {
         "psr-4": {
             "Misaf\\VendraSubscription\\": "src/",
@@ -45,22 +41,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Misaf\\VendraSubscription\\Database\\Factories\\": "database/factories/",
-            "Misaf\\VendraSubscription\\Tests\\": "tests/"
+            "Misaf\\VendraSubscription\\Database\\Factories\\": "database/factories/"
         }
-    },
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Misaf\\VendraSubscription\\Providers\\SubscriptionServiceProvider"
-            ]
-        }
-    },
-    "scripts": {
-        "analyse": "vendor/bin/phpstan analyse",
-        "format": "vendor/bin/pint",
-        "test": "vendor/bin/pest",
-        "test-coverage": "vendor/bin/pest --coverage"
     },
     "config": {
         "allow-plugins": {
@@ -72,7 +54,12 @@
         "preferred-install": "dist",
         "sort-packages": true
     },
-    "minimum-stability": "stable",
-    "prefer-stable": true,
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Misaf\\VendraSubscription\\Providers\\SubscriptionServiceProvider"
+            ]
+        }
+    },
     "$schema": "https://getcomposer.org/schema.json"
 }
